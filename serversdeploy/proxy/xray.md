@@ -167,28 +167,46 @@ Stash (付费方案)：app store下载即可
 ```go
 # Profile Template for Clash Verge
 proxies:
-  - name: "HK-REALITY-demo"
+  - name: "hk01-443"
     type: vless
     server: xxx.xxx.xxx.xxx
-    port: 8443
-    uuid: "acab0c96-d304-4b2e-838xxxxxxxxxxxxx1"
+    port: 443
+    uuid: "xxxxxx"
     network: tcp
     tls: true
-    servername: "www.kafkatool.com"
+    udp: true
     flow: xtls-rprx-vision
-    reality-opts:
-      public-key: "SzECFLQ_bN9r5uZhxEHjuxxxxxxxxxxxxxxx"
-      short-id: "b662c7c3"
+    servername: www.kafkatool.com
     client-fingerprint: chrome
-
+    encryption: ""
+    reality-opts:
+      public-key: "xxxxxx"
+      short-id: "xxxxxx"
+      support-x25519mlkem768: true
 proxy-groups:
   - name: "AUTO"
     type: select
     proxies:
-      - "HK-REALITY-demo"
-
+      - "hk01-443"
 rules:
-  - MATCH, AUTO
+  # 局域网直连
+  - GEOSITE,private,DIRECT
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+
+  # 广告拦截
+  - GEOSITE,category-ads-all,REJECT
+
+  # 国内域名直连
+  - GEOSITE,cn,DIRECT
+
+  # 国内 IP 直连
+  - GEOIP,CN,DIRECT
+
+  # 其他流量走
+  - MATCH,AUTO
 ```
 
 ```go
