@@ -2,7 +2,7 @@
 
 我是 **Howie，**“兔芝士” 的创建者，一只在技术丛林里奔跑多年的兔子。
 
-<img src="./assets/newme2.jpeg" alt="newme2" style="zoom:15%;" />
+<img src="./assets/image.jpeg" alt="image" style="zoom:15%;" />
 
 ## 职业足迹
 
